@@ -97,7 +97,7 @@ public class Player : MonoBehaviour
 					if (y > 0)
 						y = 2.1F;
 				}
-				_Rb2d.velocity = new Vector2(x, y);
+				_Rb2d.linearVelocity = new Vector2(x, y);
 			}
 			else
 			{
@@ -105,7 +105,7 @@ public class Player : MonoBehaviour
 				{
 					IsOnLadder = true;
 					x = 0;
-					_Rb2d.velocity = new Vector2(x, y);
+					_Rb2d.linearVelocity = new Vector2(x, y);
 				}
 				else
 				{
@@ -113,7 +113,7 @@ public class Player : MonoBehaviour
 					{
 						if (y > 0)
 							y = 2.1F;
-						_Rb2d.velocity = new Vector2(x, y);
+						_Rb2d.linearVelocity = new Vector2(x, y);
 					}
 				}
 			}
@@ -122,7 +122,7 @@ public class Player : MonoBehaviour
 		{
 			if (y > 0)
 				y = 2.1F;
-			_Rb2d.velocity = new Vector2(x, y);
+			_Rb2d.linearVelocity = new Vector2(x, y);
 		}
 	}
 

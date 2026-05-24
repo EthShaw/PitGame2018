@@ -51,7 +51,7 @@ public class WrenchController : MonoBehaviour
 				LadderZone ladder = collision.gameObject.GetComponent<Dropbox>().Ladder;
 				Physics2D.IgnoreCollision(GetComponent<CircleCollider2D>(), ladder.IgnoredPlatform.GetComponent<Collider2D>(), true);
 				Physics2D.IgnoreCollision(GetComponent<CircleCollider2D>(), ladder.IgnoredPlatformBottom.GetComponent<Collider2D>(), true);
-				_Rb2d.velocity = new Vector2(0, _Rb2d.velocity.y);
+				_Rb2d.linearVelocity = new Vector2(0, _Rb2d.linearVelocity.y);
 			}
 		}
 	}
@@ -60,20 +60,20 @@ public class WrenchController : MonoBehaviour
 	{
 		if (_IsOnGround)
 		{
-			_Rb2d.velocity = new Vector2(1.5F * _Mult, 0F);
+			_Rb2d.linearVelocity = new Vector2(1.5F * _Mult, 0F);
 			_Rb2d.angularVelocity = 0F;
 			_Rb2d.rotation += _Mult * -20;
 		}
 		else
 		{
 			if (!Statics.BonusMode)
-				_Rb2d.velocity = new Vector2(0, _Rb2d.velocity.y);
+				_Rb2d.linearVelocity = new Vector2(0, _Rb2d.linearVelocity.y);
 			if (_UpdatesSinceGround++ > 30)
 			{
 				if (!Statics.BonusMode)
-					_Rb2d.velocity = new Vector2(1 * _Mult, 0F);
+					_Rb2d.linearVelocity = new Vector2(1 * _Mult, 0F);
 				else
-					_Rb2d.velocity = new Vector2(1 * _Mult, 0.75F);
+					_Rb2d.linearVelocity = new Vector2(1 * _Mult, 0.75F);
 				_UpdatesSinceGround = 0;
 			}
 		}
